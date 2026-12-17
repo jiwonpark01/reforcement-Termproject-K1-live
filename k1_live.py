@@ -1,4 +1,4 @@
-"""K1 live03 course driver and policy blend."""
+"""K1 live04 course driver and policy blend."""
 from pathlib import Path
 import math
 import numpy as np
@@ -94,6 +94,16 @@ class Flat(Soccer):
             t.speeds[m]=.84
             n=int(.6/t.ds)+1
             self.zones.append(np.flatnonzero(np.convolve(m.astype(int),np.ones(n),mode='valid')==n))
+    def command(self, s):
+        vx, vy, wz = super().command(s)
+        c = self.c
+        if (abs(s.x - c.L) <= c.half_w + .2
+                and c.stairs_y0 <= s.y < c.stairs_top_y[0]
+                and abs(vx - .3) < 1e-6):
+            vx = .4
+        return vx, vy, wz
+
+
 class Gate:
     def __init__(self, driver, course):
         self.driver=driver

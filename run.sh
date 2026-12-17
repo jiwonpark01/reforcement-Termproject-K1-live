@@ -9,4 +9,4 @@ for arg in "$@"; do
   if [[ "$arg" == --no-viewer ]]; then export MUJOCO_GL=egl; fi
 done
 mkdir -p "$demo/logs"
-exec python scripts/run_course.py --policy k1_live:make_policy --driver k1_live:make_driver --spawn-noise 0 --csv "$demo/logs/live03.csv" "$@"
+exec python scripts/run_course.py --policy k1_live:make_policy --driver k1_live:make_driver --spawn-noise 0 --csv "$demo/logs/live04.csv" "$@"
